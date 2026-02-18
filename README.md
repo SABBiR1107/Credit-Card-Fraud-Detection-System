@@ -1,5 +1,10 @@
 # Credit Card Fraud Detection System
 
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue)](https://www.python.org/downloads/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Streamlit](https://img.shields.io/badge/Built%20with-Streamlit-red)](https://streamlit.io/)
+[![scikit-learn](https://img.shields.io/badge/ML%20Framework-scikit--learn-orange)](https://scikit-learn.org/)
+
 A machine learning application that detects credit card fraud using Logistic Regression. The project includes both a trained model and an interactive web-based interface built with Streamlit.
 
 ## 🎯 Overview
@@ -51,6 +56,26 @@ pip install -e .
 
 ## 🚀 Usage
 
+### Train the Model
+
+Before running the application for the first time, train the model:
+
+```bash
+python train.py
+```
+
+This will:
+- Load the credit card dataset
+- Split data into train/test sets
+- Train the Logistic Regression model
+- Generate evaluation metrics and plots
+- Save the model to `model/fraud_model.pkl`
+
+The training script will display:
+- Classification reports with precision/recall/F1 scores
+- ROC-AUC score and confusion matrix
+- Performance visualization plots saved to `results/`
+
 ### Run the Web Application
 
 Launch the Streamlit app:
@@ -73,11 +98,13 @@ The application will open in your browser at `http://localhost:8501`
 ```
 fraud_detection_project/
 ├── app.py                 # Streamlit web application
-├── train.py               # Model training script (template)
+├── train.py               # Model training script with evaluation
 ├── data/
 │   └── creditcard.csv     # Training dataset
 ├── model/
-│   └── fraud_model.pkl    # Trained model
+│   └── fraud_model.pkl    # Trained Logistic Regression model
+├── results/
+│   └── model_evaluation.png  # Training evaluation plots
 ├── notebooks/
 │   └── exploration.ipynb  # Data exploration and analysis
 ├── requirements.txt       # Project dependencies
@@ -98,11 +125,12 @@ fraud_detection_project/
 
 ## 💡 Quick Start Example
 
-1. Open the Streamlit app
-2. Navigate to the "Sample Data" tab
-3. Click a sample transaction to see the model's prediction
-4. Check the confidence score for model certainty
-5. Switch to "Manual Input" to test your own transaction data
+1. Train the model: `python train.py`
+2. Launch the Streamlit app: `streamlit run app.py`
+3. Navigate to the "Sample Data" tab
+4. Click a sample transaction to see the model's prediction
+5. Check the confidence score for model certainty
+6. Switch to "Manual Input" to test your own transaction data
 
 ## 🔍 Feature Categories
 
@@ -155,4 +183,4 @@ This project is part of the Antigravity fraud detection initiative.
 
 ---
 
-**Last Updated**: February 2026
+**Last Updated**: February 18, 2026 | **Version**: 1.1
